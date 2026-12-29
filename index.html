@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ارائه دانشجویی درباره مشارکت خانواده‌ها در مدرسه و نقش انجمن اولیا و مربیان">
+  <title>مشارکت خانواده‌ها در مدرسه | انجمن اولیا و مربیان</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --blue: #1d5278;
+      --teal: #2a8b87;
+      --mint: #dff3ef;
+      --ink: #263648;
+      --muted: #657487;
+      --paper: #ffffff;
+      --bg: #f3f6fa;
+      --line: #e4eaf0;
+      --gold: #e5b65c;
+      --shadow: 0 18px 48px rgba(16, 36, 58, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 2;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16,36,58,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav {
+      max-width: 1160px; margin: auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { color: #fff; font-weight: 800; letter-spacing: -.3px; }
+    .brand span { color: #7ed2c3; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 18px; color: #d5e0e9; font-size: .86rem; }
+    .navlinks a:hover { color: #fff; }
+    .hero {
+      min-height: 570px; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      color: white; background: var(--navy);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9,24,41,.93) 0%, rgba(12,37,57,.83) 48%, rgba(12,37,57,.48) 100%),
+        url("hero.jpg") center/cover no-repeat;
+      transform: scale(1.015);
+    }
+    .hero-inner {
+      position: relative; z-index: 1; width: min(1160px, 100%);
+      margin: auto; padding: 86px 24px 96px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: #a9e3d8; background: rgba(42,139,135,.17);
+      border: 1px solid rgba(126,210,195,.3); border-radius: 999px;
+      padding: 5px 14px; font-size: .83rem; margin-bottom: 18px;
+    }
+    .hero h1 {
+      max-width: 760px; margin: 0 0 14px; line-height: 1.55;
+      font-size: clamp(2rem, 5vw, 3.55rem); letter-spacing: -.8px;
+    }
+    .hero p { max-width: 650px; color: #dce8ee; font-size: 1.08rem; margin: 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .meta-chip {
+      border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08);
+      border-radius: 12px; padding: 8px 14px; color: #f1f7fa; font-size: .88rem;
+    }
+    .container { max-width: 1100px; padding: 0 22px; margin: -38px auto 70px; position: relative; z-index: 2; }
+    .intro-strip {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px;
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 25px 28px; box-shadow: var(--shadow); margin-bottom: 28px;
+    }
+    .intro-strip h2 { margin: 0 0 5px; font-size: 1.15rem; color: var(--navy); }
+    .intro-strip p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .quick-facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .fact { background: #f4f8fa; border-radius: 12px; padding: 10px 13px; }
+    .fact strong { display: block; color: var(--blue); font-size: 1.05rem; }
+    .fact span { color: var(--muted); font-size: .77rem; }
+    .section { margin: 28px 0; }
+    .section-heading { display: flex; align-items: center; gap: 13px; margin: 0 0 16px; }
+    .section-number {
+      flex: 0 0 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; color: white; font-weight: 800;
+      background: linear-gradient(145deg, var(--teal), var(--blue));
+      box-shadow: 0 7px 18px rgba(42,139,135,.2);
+    }
+    .section-heading h2 { margin: 0; color: var(--navy); font-size: 1.38rem; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 18px; padding: 25px 28px; box-shadow: 0 8px 26px rgba(20,45,70,.045);
+    }
+    .card p { margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    .split {
+      display: grid; grid-template-columns: 1.08fr .92fr; gap: 22px; align-items: center;
+    }
+    .photo {
+      width: 100%; display: block; object-fit: cover; border-radius: 16px;
+      min-height: 245px; max-height: 330px; background: #e6edf2;
+      border: 1px solid var(--line);
+    }
+    .photo.tall { min-height: 290px; }
+    .photo-caption { color: var(--muted); font-size: .78rem; margin-top: 7px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 18px; }
+    .feature {
+      padding: 18px; border-radius: 15px; background: #f7fafb;
+      border: 1px solid #e8eff2;
+    }
+    .feature .icon {
+      width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+      color: #176b70; background: var(--mint); font-size: 1.15rem; margin-bottom: 9px;
+    }
+    .feature h3 { margin: 0 0 4px; color: var(--navy); font-size: .98rem; }
+    .feature p { color: var(--muted); font-size: .86rem; margin: 0; }
+    .bullet-list { padding: 0 21px 0 0; margin: 10px 0 0; }
+    .bullet-list li { margin: 6px 0; padding-right: 3px; }
+    .callout {
+      background: linear-gradient(135deg, #eaf7f4, #f1f7fb);
+      border-right: 4px solid var(--teal); padding: 17px 20px;
+      border-radius: 12px; margin-top: 18px; color: #24515a;
+    }
+    .challenge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .challenge {
+      padding: 17px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff;
+    }
+    .challenge strong { color: var(--blue); display: block; margin-bottom: 3px; }
+    .example {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; align-items: center;
+      background: var(--navy); color: #fff; border-radius: 20px; padding: 23px;
+    }
+    .example h3 { margin: 0 0 8px; color: #a9e3d8; }
+    .example p { margin: 0; color: #e0e9ef; }
+    .example img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; }
+    .conclusion {
+      background: linear-gradient(135deg, #173b5b, #176b70);
+      color: white; border-radius: 20px; padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .conclusion h2 { margin: 0 0 8px; color: #bcece2; }
+    .conclusion p { margin: 0; color: #f0f7f8; }
+    .presenter {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.22);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      color: #d9efed; font-size: .94rem;
+    }
+    footer { text-align: center; color: #7a8998; padding: 8px 20px 34px; font-size: .82rem; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .navlinks { gap: 10px 14px; }
+      .hero { min-height: 510px; }
+      .intro-strip, .split, .example { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .challenge-grid { grid-template-columns: 1fr; }
+      .container { margin-top: -25px; }
+    }
+    @media (max-width: 480px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 68px; }
+      .card { padding: 20px; }
+      .intro-strip { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <div class="brand">مدرسه و خانواده <span>●</span></div>
+      <div class="navlinks">
+        <a href="#intro">مقدمه</a>
+        <a href="#duties">وظایف انجمن</a>
+        <a href="#importance">اهمیت مشارکت</a>
+        <a href="#challenges">چالش‌ها</a>
+        <a href="#conclusion">جمع‌بندی</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">ارائه دانشجویی · آموزش و تربیت</div>
+      <h1>مشارکت خانواده‌ها در مدرسه</h1>
+      <p>انجمن اولیا و مربیان واقعاً چه کار می‌کند؟ نگاهی به نقش خانواده‌ها در ساختن محیطی پویا، حمایتگر و موفق برای یادگیری.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">موضوع: همکاری خانه و مدرسه</span>
+        <span class="meta-chip">ارائه‌دهنده: نیما رهبری</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-strip" id="intro">
+      <div>
+        <h2>چرا این موضوع مهم است؟</h2>
+        <p>یادگیری فقط در کلاس درس اتفاق نمی‌افتد. وقتی خانواده و مدرسه در ارتباطی سازنده باشند، نیازهای دانش‌آموز بهتر شناخته می‌شود و حمایت هماهنگ‌تری از او صورت می‌گیرد.</p>
+      </div>
+      <div class="quick-facts">
+        <div class="fact"><strong>خانه</strong><span>حمایت و شناخت فردی</span></div>
+        <div class="fact"><strong>مدرسه</strong><span>آموزش و تجربه اجتماعی</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><span class="section-number">۰۱</span><h2>انجمن اولیا و مربیان چیست؟</h2></div>
+      <div class="card split">
+        <div>
+          <p>انجمن اولیا و مربیان بستری برای گفت‌وگو و همکاری میان والدین و مسئولان مدرسه است. در این فضا، خانواده‌ها می‌توانند دیدگاه‌ها، نگرانی‌ها و پیشنهادهای خود را مطرح کنند و در بهتر شدن برنامه‌های آموزشی، فرهنگی و تربیتی نقش داشته باشند.</p>
+          <p class="muted">هدف اصلی، تبدیل ارتباط یک‌طرفه به مشارکتی واقعی و مسئولانه است؛ به‌گونه‌ای که تصمیم‌ها با شناخت بهتر از نیازهای دانش‌آموزان گرفته شوند.</p>
+        </div>
+        <div>
+          <img class="photo" src="meeting.jpg" alt="گفت‌وگوی والدین و مسئولان مدرسه در جلسه انجمن">
+          <div class="photo-caption">تصویر پیشنهادی: جلسه تعاملی خانواده‌ها و مدرسه</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duties">
+      <div class="section-heading"><span class="section-number">۰۲</span><h2>انجمن در عمل چه کارهایی انجام می‌دهد؟</h2></div>
+      <div class="card">
+        <p>وظایف انجمن تنها به برگزاری جلسه محدود نمی‌شود. این نهاد می‌تواند در چند زمینه اثرگذار باشد:</p>
+        <div class="feature-grid">
+          <div class="feature"><div class="icon">↔</div><h3>ارتباط خانه و مدرسه</h3><p>ایجاد گفت‌وگوی منظم و محترمانه میان والدین، معلمان و مدیر.</p></div>
+          <div class="feature"><div class="icon">✎</div><h3>پیگیری آموزشی</h3><p>شناخت نیازهای درسی و کمک به هماهنگی برای پشتیبانی از دانش‌آموز.</p></div>
+          <div class="feature"><div class="icon">★</div><h3>برنامه‌های فرهنگی</h3><p>همکاری در فعالیت‌های علمی، هنری، فرهنگی و اجتماعی مدرسه.</p></div>
+          <div class="feature"><div class="icon">◎</div><h3>حل مسئله</h3><p>شنیدن دغدغه‌ها و ارائه پیشنهادهای کاربردی برای مسائل مدرسه.</p></div>
+          <div class="feature"><div class="icon">＋</div><h3>بهبود محیط</h3><p>کمک داوطلبانه و شفاف به شناسایی نیازها و بهتر شدن امکانات.</p></div>
+          <div class="feature"><div class="icon">✓</div><h3>ارزیابی و پیگیری</h3><p>بررسی نتیجه تصمیم‌ها و اطلاع‌رسانی درباره اقدام‌های انجام‌شده.</p></div>
+        </div>
+        <div class="callout"><strong>نکته مهم:</strong> مشارکت خانواده‌ها نباید به اجبار مالی یا جمع‌آوری کمک محدود شود؛ نظر، تجربه، وقت و همکاری داوطلبانه والدین نیز ارزشمند است.</div>
+      </div>
+    </section>
+
+    <section class="section" id="importance">
+      <div class="section-heading"><span class="section-number">۰۳</span><h2>چرا مشارکت خانواده‌ها اهمیت دارد؟</h2></div>
+      <div class="card split">
+        <div>
+          <ul class="bullet-list">
+            <li>مشکلات آموزشی و رفتاری زودتر شناسایی می‌شوند.</li>
+            <li>دانش‌آموز احساس می‌کند خانه و مدرسه از او حمایت می‌کنند.</li>
+            <li>اعتماد و ارتباط میان والدین و معلمان تقویت می‌شود.</li>
+            <li>برنامه‌های مدرسه با نیازهای واقعی دانش‌آموزان هماهنگ‌تر می‌شوند.</li>
+            <li>فرصت رشد مسئولیت‌پذیری و مهارت‌های اجتماعی بیشتر می‌شود.</li>
+          </ul>
+        </div>
+        <div>
+          <img class="photo tall" src="student.jpg" alt="دانش‌آموز در محیط یادگیری و حمایت آموزشی">
+          <div class="photo-caption">تصویر پیشنهادی: حمایت از یادگیری دانش‌آموز</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><span class="section-number">۰۴</span><h2>نقش هر یک از اعضا</h2></div>
+      <div class="card split">
+        <div>
+          <p><strong>والدین:</strong> حضور فعال، بیان پیشنهادهای سازنده، توجه به دیدگاه فرزندان و ارتباط محترمانه با مدرسه.</p>
+          <p><strong>مدیران:</strong> فراهم کردن فرصت مشارکت واقعی، اطلاع‌رسانی شفاف و پیگیری پیشنهادها.</p>
+          <p><strong>معلمان:</strong> گفت‌وگو درباره روند یادگیری، توانایی‌ها و نیازهای آموزشی دانش‌آموزان.</p>
+          <p class="muted">همکاری موفق زمانی شکل می‌گیرد که هیچ‌یک از طرفین خود را تنها تصمیم‌گیرنده نداند و همه بر منافع دانش‌آموز تمرکز کنند.</p>
+        </div>
+        <div>
+          <img class="photo" src="team.jpg" alt="همکاری معلمان و والدین برای حمایت از دانش‌آموزان">
+          <div class="photo-caption">تصویر پیشنهادی: همکاری والدین و معلمان</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="challenges">
+      <div class="section-heading"><span class="section-number">۰۵</span><h2>چالش‌ها و راهکارهای بهبود</h2></div>
+      <div class="card">
+        <div class="challenge-grid">
+          <div class="challenge"><strong>کمبود وقت والدین</strong><span class="muted">جلسات کوتاه‌تر و امکان مشارکت غیرحضوری فراهم شود.</span></div>
+          <div class="challenge"><strong>مشارکت محدود</strong><span class="muted">از همه خانواده‌ها نظرخواهی شود و فرصت برابر برای شنیده شدن ایجاد شود.</span></div>
+          <div class="challenge"><strong>ضعف ارتباطی</strong><span class="muted">گفت‌وگو بر پایه احترام، شفافیت و پرهیز از سرزنش باشد.</span></div>
+          <div class="challenge"><strong>تمرکز بر مسائل مالی</strong><span class="muted">موضوعات آموزشی، تربیتی و فرهنگی نیز در دستور کار قرار گیرند.</span></div>
+        </div>
+        <div class="callout">راهکار کلیدی: هر جلسه باید دستور کار روشن، مسئول پیگیری و نتیجه قابل ارزیابی داشته باشد.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><span class="section-number">۰۶</span><h2>یک نمونه کاربردی</h2></div>
+      <div class="example">
+        <div>
+          <h3>وقتی دانش‌آموزان اضطراب امتحان دارند</h3>
+          <p>انجمن می‌تواند همکاری مدیر، معلم، مشاور و والدین را هماهنگ کند. برای نمونه، مدرسه جلسه‌ای آموزشی برای خانواده‌ها برگزار می‌کند و راه‌های حمایت از دانش‌آموز و کاهش فشار امتحان را توضیح می‌دهد. این نمونه نشان می‌دهد انجمن می‌تواند در حل مسئله‌های واقعی نقش داشته باشد.</p>
+        </div>
+        <img src="workshop.jpg" alt="کارگاه آموزشی در مدرسه">
+      </div>
+    </section>
+
+    <section class="section" id="conclusion">
+      <div class="conclusion">
+        <h2>جمع‌بندی</h2>
+        <p>انجمن اولیا و مربیان فقط محل برگزاری جلسه یا جمع‌آوری کمک مالی نیست؛ بلکه بستری برای مشارکت واقعی خانواده‌ها در بهتر شدن مدرسه است. هرچه ارتباط خانه و مدرسه هدفمندتر، شفاف‌تر و محترمانه‌تر باشد، زمینه رشد و موفقیت دانش‌آموزان بیشتر فراهم می‌شود.</p>
+        <div class="presenter">
+          <strong>ارائه‌دهنده: نیما رهبری</strong>
+          <span>سپاس از توجه شما</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>مشارکت خانواده و مدرسه؛ همراهی برای آینده‌ای بهتر</footer>
+</body>
+</html>
